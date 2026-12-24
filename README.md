@@ -13,7 +13,7 @@ The templates compile in Overleaf or a local TeX Live 2023 (or newer) installati
 | Template | Class | Scaffold id | Example shows |
 | --- | --- | --- | --- |
 | [Engineering course report](templates/engineering-report/) | `ctexart` | `engineering-report` | Title page, bilingual abstract, formula, SI quantities, TikZ loop, table, C listing, GB/T 7714 references |
-| [Laboratory experiment report](templates/lab-report/) | `ctexart` | `lab-report` | RC step response with a circuitikz schematic, uncertainty note, data table, and pgfplots curve |
+| [Laboratory experiment report](templates/lab-report/) | `ctexart` | `lab-report` | RC step response with a circuitikz schematic, uncertainty note, and a [CSV shared by the table and plot](templates/lab-report/README.md) |
 | [Competition technical paper](templates/competition-paper/) | `ctexart` | `competition-paper` | Requirements, architecture, discrete control, safety rules, firmware sketch, and test table |
 | [Undergraduate thesis proposal](templates/thesis-proposal/) | `ctexart` | `thesis-proposal` | Opening report with literature, objectives, technical route, and a schedule |
 | [Generic undergraduate thesis](templates/undergraduate-thesis-generic/) | `ctexbook` | `undergraduate-thesis-generic` | Bilingual abstracts, modeling, hardware, firmware, experiments, appendices, and references |
