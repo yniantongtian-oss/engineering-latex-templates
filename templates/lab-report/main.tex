@@ -77,7 +77,7 @@
     col sep=comma,
     columns={time_s,model,voltage_V},
     create on use/model/.style={
-      create col/expr={\stepvolts*(1-exp(-\thisrow{time_s}/\tauinseconds))}
+      create col/expr={\stepvolts*(1-exp(-\thisrow{time_s}/\tauinseconds))} % chktex 36
     },
     fixed, fixed zerofill, precision=2,
     columns/time_s/.style={column name={时间/\unit{\second}}},
