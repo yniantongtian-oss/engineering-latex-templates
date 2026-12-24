@@ -3,6 +3,7 @@
 
 \input{config/metadata}
 \input{config/style}
+\usepackage{pgfplotstable}
 
 \begin{document}
 
@@ -65,25 +66,26 @@
 \end{table}
 
 \section{数据与曲线}
+\newcommand{\stepvolts}{5}
+\newcommand{\tauinseconds}{0.1}
 表~\ref{tab:data} 和图~\ref{fig:curve} 只演示排版。示意测量相对式~\eqref{eq:step} 有意偏离，不能当作真实实验结论。
 
 \begin{table}[htbp]
   \centering
   \caption{虚构采样点}\label{tab:data}
-  \begin{tabular}{
-      S[table-format=1.2]
-      S[table-format=1.2]
-      S[table-format=1.2]
-    }
-    \toprule
-    {时间/\unit{\second}} & {模型/\unit{\volt}} & {示意测量/\unit{\volt}} \\
-    \midrule
-    0.05 & 1.97 & 1.90 \\
-    0.10 & 3.16 & 3.05 \\
-    0.20 & 4.32 & 4.20 \\
-    0.40 & 4.91 & 4.85 \\
-    \bottomrule
-  \end{tabular}
+  \pgfplotstabletypeset[
+    col sep=comma,
+    columns={time_s,model,voltage_V},
+    create on use/model/.style={
+      create col/expr={\stepvolts*(1-exp(-\thisrow{time_s}/\tauinseconds))} % chktex 36
+    },
+    fixed, fixed zerofill, precision=2,
+    columns/time_s/.style={column name={时间/\unit{\second}}},
+    columns/model/.style={column name={模型/\unit{\volt}}},
+    columns/voltage_V/.style={column name={示意测量/\unit{\volt}}},
+    every head row/.style={before row=\toprule,after row=\midrule},
+    every last row/.style={after row=\bottomrule}
+  ]{samples.csv}
 \end{table}
 
 \begin{figure}[htbp]
@@ -101,11 +103,10 @@
         tick label style={font=\small},
         label style={font=\small}
       ]
-      \addplot[blue, thick, domain=0:0.5, samples=80] {5*(1-exp(-x/0.1))};
+      \addplot[blue, thick, domain=0:0.5, samples=80] {\stepvolts*(1-exp(-x/\tauinseconds))};
       \addlegendentry{式~\eqref{eq:step}}
-      \addplot[only marks, mark=*, mark size=1.7pt] coordinates {
-        (0.05,1.90) (0.10,3.05) (0.20,4.20) (0.40,4.85)
-      };
+      \addplot[only marks, mark=*, mark size=1.7pt]
+        table[col sep=comma, x=time_s, y=voltage_V] {samples.csv};
       \addlegendentry{示意测量}
     \end{axis}
   \end{tikzpicture}
